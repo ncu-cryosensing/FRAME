@@ -63,6 +63,10 @@ export async function evaluateRule(
     condition = x_orcid > 0;
   }
 
+if (rule.id === "creator_identifier_complete") {
+    condition = (x_orcid === x_people);
+}
+        
   if (rule.id === "creator_affiliation_exists") {
     condition = x_aff > 0;
   }

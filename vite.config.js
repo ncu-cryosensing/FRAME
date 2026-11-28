@@ -25,7 +25,7 @@ export default defineConfig({
         "**/*.config.cjs",
         "**/.ipynb_checkpoints/**",
         "src/main.jsx",
-        "src/Main2.jsx",
+        "src/AppContent.jsx",
         "src/setupTests.jsx",
         "src/reportWebVitals.jsx",
         "src/output.css",

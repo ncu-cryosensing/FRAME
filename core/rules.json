@@ -18,8 +18,8 @@
       "type": "arrayNotEmpty",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "At least one data contributor is present.",
-      "failureMsg": "No contributor is listed for the dataset."
+      "successMsg": "At least one creator is present.",
+      "failureMsg": "No creator is listed for the dataset."
     },
 
     {
@@ -28,10 +28,18 @@
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "{x_orcid} out of {x_people} contributors have associated their ORCID with the dataset.",
-      "failureMsg": "No contributor has associated their ORCID with the dataset."
+      "successMsg": "At least one creator has an ORCID ({x_orcid} out of {x_people} creator).",
+      "failureMsg": "No creator has an ORCID."
     },
-
+{
+      "id": "creator_identifier_complete",
+      "field": "creator_identifier",
+      "type": "exists",
+      "level": "OPTIONAL",
+      "principle": "Findable",
+      "successMsg": "All creators have an ORCID.",
+      "failureMsg": "Only {x_orcid} out of {x_people} creators have an ORCID."
+    },
     {
       "id": "creator_affiliation_exists",
       "field": "creator_affiliation",

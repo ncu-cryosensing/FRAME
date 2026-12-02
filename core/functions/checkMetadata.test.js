@@ -148,13 +148,7 @@ describe("checkMetadata", () => {
 
     expect(doiCheck).toBeDefined();
 
-    const downloadCheck = result.passedChecks.find(
-      (c) =>
-        c.message ===
-        "The dataset is associated with an accessible downloading URL https://example.org/data.zip"
-    );
-
-    expect(downloadCheck).toBeDefined();
+    
   });
 
   it("handles empty metadata without crashing", async () => {

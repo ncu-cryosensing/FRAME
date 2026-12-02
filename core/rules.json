@@ -49,14 +49,23 @@
       "successMsg": "All creators have an ORCID.",
       "failureMsg": "Only {x_orcid} out of {x_people} creators have an ORCID."
     },
-    {
+      {
       "id": "creator_affiliation_exists",
       "field": "creator_affiliation",
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "At least one affiliation is associated with the dataset.",
-      "failureMsg": "No affiliation is associated with the dataset."
+      "successMsg": "At least one creator has an affiliation ({x_aff} out of {x_people} creator).",
+      "failureMsg": "No creator has an affiliation."
+    },
+    {
+      "id": "creator_affiliation_complete",
+      "field": "creator_affiliation",
+      "type": "exists",
+      "level": "OPTIONAL",
+      "principle": "Findable",
+      "successMsg": "All creators have an affiliation",
+      "failureMsg": "Only {x_aff} out of {x_people} creators have an affiliation."
     },
 
     {
@@ -152,16 +161,6 @@
       "principle": "Accessible",
       "successMsg": "The dataset is associated with a valid landing page {validvalue}",
       "failureMsg": "The dataset is not associated with a landing page, or the landing page is invalid."
-    },
-
-    {
-      "id": "download_url",
-      "field": "url_download",
-      "type": "valid",
-      "level": "REQUIRED",
-      "principle": "Accessible",
-      "successMsg": "The dataset is associated with an accessible downloading URL {urlvalue}",
-      "failureMsg": "The dataset is not associated with a downloading URL, or the provided downloading URL is invalid."
     },
 
     {

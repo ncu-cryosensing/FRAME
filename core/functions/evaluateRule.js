@@ -69,6 +69,9 @@ if (rule.id === "creator_identifier_complete") {
   if (rule.id === "creator_affiliation_exists") {
     condition = x_aff > 0;
   }
+if (rule.id === "creator_affiliation_complete") {
+    condition = (x_aff === x_people);
+}
 
 } else {
   condition =
@@ -194,6 +197,7 @@ if (rule.field === "doi") {
         urlvalue,
         x_orcid,
         x_people,
+        x_aff,
         email,
         auth,
         protocol,

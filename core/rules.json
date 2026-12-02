@@ -2,11 +2,20 @@
   "checks": [
 
     {
+      "id": "title_exists",
+      "field": "title",
+      "type": "exists",
+      "level": "REQUIRED",
+      "principle": "Findable",
+      "successMsg": "A title has been provided.",
+      "failureMsg": "No title was provided. Please provide a title."
+    },
+      {
       "id": "title_word_count",
       "field": "title",
       "type": "wordCount",
       "min": 4,
-      "level": "REQUIRED",
+      "level": "OPTIONAL",
       "principle": "Findable",
       "successMsg": "The title contains {count} words.",
       "failureMsg": "The title contains {count} words, which is less than the threshold value of 4."
@@ -56,7 +65,6 @@
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-
       "successMsg": "Publication date is {pubdate}.",
       "failureMsg": "Publication date is missing."
     },
@@ -72,11 +80,21 @@
     },
 
     {
+      "id": "short_description_exists",
+      "field": "short_description",
+      "type": "exists",
+      "level": "REQUIRED",
+      "principle": "Findable",
+      "successMsg": "The short description has {count} words.",
+      "failureMsg": "The short description has {count} words, which is less than the threshold value of 20."
+    },
+    
+      {
       "id": "short_description_word_count",
       "field": "short_description",
       "type": "wordCount",
       "min": 20,
-      "level": "REQUIRED",
+      "level": "OPTIONAL",
       "principle": "Findable",
       "successMsg": "The short description has {count} words.",
       "failureMsg": "The short description has {count} words, which is less than the threshold value of 20."
@@ -153,8 +171,8 @@
     "expected": "Good",
     "level": "OPTIONAL",
     "principle": "Interoperable",
-    "successMsg": "[AI check] The full description is written in a language with a formal specification.",
-    "failureMsg": "[AI check] The full description does not use any language with a formal specification."
+    "successMsg": "[AI check] The full description is written in a machine-readable language.",
+    "failureMsg": "[AI check] The full description  is not written in a machine-readable language."
   },
   {
     "id": "doc_references_ai_quality",

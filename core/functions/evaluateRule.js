@@ -26,7 +26,6 @@ export async function evaluateRule(
 
     case "exists":
 
-      
       email = md.authors_email
       protocol = `Dataset retrieval protocol: ${aiQuality.retrieval_protocol}`
       if (value) {

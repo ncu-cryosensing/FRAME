@@ -26,7 +26,6 @@ export async function evaluateRule(
 
     case "exists":
 
-      
       email = md.authors_email
       protocol = `Dataset retrieval protocol: ${aiQuality.retrieval_protocol}`
       if (value) {
@@ -63,9 +62,16 @@ export async function evaluateRule(
     condition = x_orcid > 0;
   }
 
+if (rule.id === "creator_identifier_complete") {
+    condition = (x_orcid === x_people);
+}
+        
   if (rule.id === "creator_affiliation_exists") {
     condition = x_aff > 0;
   }
+if (rule.id === "creator_affiliation_complete") {
+    condition = (x_aff === x_people);
+}
 
 } else {
   condition =
@@ -191,6 +197,7 @@ if (rule.field === "doi") {
         urlvalue,
         x_orcid,
         x_people,
+        x_aff,
         email,
         auth,
         protocol,

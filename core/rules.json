@@ -2,11 +2,20 @@
   "checks": [
 
     {
+      "id": "title_exists",
+      "field": "title",
+      "type": "exists",
+      "level": "REQUIRED",
+      "principle": "Findable",
+      "successMsg": "A title has been provided.",
+      "failureMsg": "No title was provided. Please provide a title."
+    },
+      {
       "id": "title_word_count",
       "field": "title",
       "type": "wordCount",
       "min": 4,
-      "level": "REQUIRED",
+      "level": "OPTIONAL",
       "principle": "Findable",
       "successMsg": "The title contains {count} words.",
       "failureMsg": "The title contains {count} words, which is less than the threshold value of 4."
@@ -18,8 +27,8 @@
       "type": "arrayNotEmpty",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "At least one data contributor is present.",
-      "failureMsg": "No contributor is listed for the dataset."
+      "successMsg": "At least one creator is present.",
+      "failureMsg": "No creator is listed for the dataset."
     },
 
     {
@@ -28,18 +37,35 @@
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "{x_orcid} out of {x_people} contributors have associated their ORCID with the dataset.",
-      "failureMsg": "No contributor has associated their ORCID with the dataset."
+      "successMsg": "At least one creator has an ORCID ({x_orcid} out of {x_people} creator).",
+      "failureMsg": "No creator has an ORCID."
     },
-
-    {
+{
+      "id": "creator_identifier_complete",
+      "field": "creator_identifier",
+      "type": "exists",
+      "level": "OPTIONAL",
+      "principle": "Findable",
+      "successMsg": "All creators have an ORCID.",
+      "failureMsg": "Only {x_orcid} out of {x_people} creators have an ORCID."
+    },
+      {
       "id": "creator_affiliation_exists",
       "field": "creator_affiliation",
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-      "successMsg": "At least one affiliation is associated with the dataset.",
-      "failureMsg": "No affiliation is associated with the dataset."
+      "successMsg": "At least one creator has an affiliation ({x_aff} out of {x_people} creator).",
+      "failureMsg": "No creator has an affiliation."
+    },
+    {
+      "id": "creator_affiliation_complete",
+      "field": "creator_affiliation",
+      "type": "exists",
+      "level": "OPTIONAL",
+      "principle": "Findable",
+      "successMsg": "All creators have an affiliation",
+      "failureMsg": "Only {x_aff} out of {x_people} creators have an affiliation."
     },
 
     {
@@ -48,7 +74,6 @@
       "type": "exists",
       "level": "REQUIRED",
       "principle": "Findable",
-
       "successMsg": "Publication date is {pubdate}.",
       "failureMsg": "Publication date is missing."
     },
@@ -64,11 +89,21 @@
     },
 
     {
+      "id": "short_description_exists",
+      "field": "short_description",
+      "type": "exists",
+      "level": "REQUIRED",
+      "principle": "Findable",
+      "successMsg": "The short description has {count} words.",
+      "failureMsg": "The short description has {count} words, which is less than the threshold value of 20."
+    },
+    
+      {
       "id": "short_description_word_count",
       "field": "short_description",
       "type": "wordCount",
       "min": 20,
-      "level": "REQUIRED",
+      "level": "OPTIONAL",
       "principle": "Findable",
       "successMsg": "The short description has {count} words.",
       "failureMsg": "The short description has {count} words, which is less than the threshold value of 20."
@@ -129,24 +164,14 @@
     },
 
     {
-      "id": "download_url",
-      "field": "url_download",
-      "type": "valid",
-      "level": "REQUIRED",
-      "principle": "Accessible",
-      "successMsg": "The dataset is associated with an accessible downloading URL {urlvalue}",
-      "failureMsg": "The dataset is not associated with a downloading URL, or the provided downloading URL is invalid."
-    },
-
-    {
     "id": "doc_language_ai_quality",
     "field": "doc_language",
     "type": "aiQuality3",
     "expected": "Good",
     "level": "OPTIONAL",
     "principle": "Interoperable",
-    "successMsg": "[AI check] The full description is written in a language with a formal specification.",
-    "failureMsg": "[AI check] The full description does not use any language with a formal specification."
+    "successMsg": "[AI check] The full description is written in a machine-readable language.",
+    "failureMsg": "[AI check] The full description  is not written in a machine-readable language."
   },
   {
     "id": "doc_references_ai_quality",

@@ -98,9 +98,9 @@ describe("checkMetadata", () => {
   it("passes all required checks for fully populated metadata", async () => {
     const result = await checkMetadata(goodMd, rules);
 
-    expect(result.totalChecks).toBe(29);
+    expect(result.totalChecks).toBe(32);
 
-    expect(result.passed).toBe(21);
+    expect(result.passed).toBe(24);
     expect(result.failed).toBe(0);
     expect(result.warnings).toBe(0);
 
@@ -148,20 +148,14 @@ describe("checkMetadata", () => {
 
     expect(doiCheck).toBeDefined();
 
-    const downloadCheck = result.passedChecks.find(
-      (c) =>
-        c.message ===
-        "The dataset is associated with an accessible downloading URL https://example.org/data.zip"
-    );
-
-    expect(downloadCheck).toBeDefined();
+    
   });
 
   it("handles empty metadata without crashing", async () => {
     const result = await checkMetadata({}, rules);
 
     expect(result).toBeDefined();
-    expect(result.totalChecks).toBe(29);
+    expect(result.totalChecks).toBe(32);
   });
 
   it("reports an informational entry when url_api is present", async () => {
